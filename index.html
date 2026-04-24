@@ -1,0 +1,1367 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+  <title>1S系列伺服系统 · 智能选型 (含线缆匹配)</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+       * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    }
+
+    body {
+      background: #f2f5f9;
+      padding: 16px 12px;
+      color: #1e2b3c;
+    }
+
+    .app-container {
+      max-width: 100%;
+      margin: 0 auto;
+    }
+
+    .header {
+      margin-bottom: 20px;
+    }
+
+    .header h1 {
+      font-weight: 600;
+      font-size: 1.8rem;
+      color: #0a1c2f;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .header h1 i {
+      color: #005eb8;
+      font-size: 1.8rem;
+    }
+
+    .header .sub {
+      color: #4a5c6b;
+      margin-top: 4px;
+      font-size: 0.9rem;
+      border-left: 4px solid #005eb8;
+      padding-left: 12px;
+    }
+
+    .filter-panel {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 18px 16px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.04);
+      margin-bottom: 24px;
+      border: 1px solid #e9edf2;
+    }
+
+    .filter-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    .filter-header h3 {
+      font-weight: 600;
+      font-size: 1.2rem;
+      color: #1e2b3c;
+    }
+
+    .reset-btn {
+      background: none;
+      border: 1px solid #ccd7e2;
+      padding: 6px 14px;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #3e5468;
+      cursor: pointer;
+      transition: all 0.15s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .reset-btn:hover {
+      background: #f0f4fa;
+      border-color: #005eb8;
+      color: #005eb8;
+    }
+
+    .filter-group {
+      margin-bottom: 20px;
+    }
+
+    .filter-group .label {
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 10px;
+      color: #2c3f51;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .filter-group .label i {
+      color: #005eb8;
+      width: 18px;
+    }
+
+    .filter-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-chip {
+      background: #f7f9fc;
+      border: 1px solid #d9e0e8;
+      padding: 7px 14px;
+      border-radius: 36px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #1e3a5f;
+      cursor: pointer;
+      transition: all 0.15s;
+      user-select: none;
+    }
+
+    .filter-chip i {
+      margin-right: 4px;
+      font-size: 0.8rem;
+      opacity: 0.7;
+    }
+
+    .filter-chip:hover {
+      background: #e6edf6;
+      border-color: #7fa1c3;
+    }
+
+    .filter-chip.active {
+      background: #005eb8;
+      border-color: #005eb8;
+      color: white;
+    }
+
+    .filter-chip.active i {
+      color: white;
+    }
+
+    .filter-chip.disabled {
+      opacity: 0.4;
+      pointer-events: none;
+      background: #eef2f6;
+      border-color: #ccd7e2;
+      color: #8a9bb0;
+    }
+
+    .result-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .result-count {
+      font-weight: 500;
+      color: #2c3f51;
+      background: #eef2f7;
+      padding: 5px 16px;
+      border-radius: 40px;
+      font-size: 0.9rem;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .motor-card {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 18px 16px 16px;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.02);
+      border: 1px solid #e3e9ef;
+      transition: transform 0.15s, box-shadow 0.2s;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .motor-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(0, 40, 80, 0.08);
+      border-color: #b8cde0;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .motor-model {
+      font-weight: 700;
+      font-size: 1rem;
+      color: #0a1c2f;
+      letter-spacing: -0.2px;
+      line-height: 1.3;
+      word-break: break-word;
+    }
+
+    .badge-voltage {
+      background: #e1ebf7;
+      border-radius: 30px;
+      padding: 3px 8px;
+      font-size: 0.65rem;
+      font-weight: 600;
+      color: #005eb8;
+      white-space: nowrap;
+    }
+
+    .card-specs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 16px;
+      margin: 12px 0 14px;
+    }
+
+    .spec-item {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .spec-label {
+      font-size: 0.65rem;
+      color: #6f8496;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .spec-value {
+      font-weight: 650;
+      font-size: 1.1rem;
+      color: #132e48;
+    }
+
+    .spec-unit {
+      font-size: 0.65rem;
+      color: #7a8c9e;
+      margin-left: 2px;
+      font-weight: 400;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: auto;
+      border-top: 1px dashed #d4dee8;
+      padding-top: 12px;
+    }
+
+    .feature-tags {
+      display: flex;
+      gap: 6px;
+    }
+
+    .tag {
+      background: #ecf3fa;
+      border-radius: 16px;
+      padding: 3px 8px;
+      font-size: 0.65rem;
+      font-weight: 500;
+      color: #1e4f7a;
+    }
+
+    .detail-arrow {
+      color: #005eb8;
+      font-size: 1rem;
+      opacity: 0.7;
+    }
+
+    .pagination {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+    }
+
+    .page-btn {
+      min-width: 36px;
+      height: 36px;
+      border-radius: 36px;
+      background: white;
+      border: 1px solid #d2dce6;
+      font-weight: 500;
+      color: #1e3a5f;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.1s;
+      font-size: 0.9rem;
+    }
+
+    .page-btn:hover {
+      background: #e2ecf7;
+    }
+
+    .page-btn.active-page {
+      background: #005eb8;
+      border-color: #005eb8;
+      color: white;
+    }
+
+    .page-btn.disabled {
+      opacity: 0.4;
+      pointer-events: none;
+    }
+
+    .modal-overlay {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0, 20, 40, 0.5);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      visibility: hidden;
+      opacity: 0;
+      transition: 0.2s;
+    }
+
+    .modal-overlay.show {
+      visibility: visible;
+      opacity: 1;
+    }
+
+    .modal-card {
+      background: #ffffff;
+      width: 95%;
+      max-width: 900px;
+      max-height: 95vh;
+      border-radius: 28px;
+      box-shadow: 0 30px 50px rgba(0, 20, 40, 0.2);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .modal-header {
+      padding: 20px 20px 14px;
+      border-bottom: 1px solid #eef2f6;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-header h2 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #0a1c2f;
+    }
+
+    .modal-close {
+      background: none;
+      border: none;
+      font-size: 1.6rem;
+      cursor: pointer;
+      color: #6b839b;
+      padding: 0 6px;
+    }
+
+    .modal-body {
+      padding: 20px 20px;
+      overflow-y: auto;
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px 16px;
+      margin-bottom: 20px;
+    }
+
+    .detail-item {
+      border-bottom: 1px dashed #dbe2ea;
+      padding-bottom: 6px;
+    }
+
+    .detail-label {
+      font-size: 0.75rem;
+      color: #58738c;
+      margin-bottom: 2px;
+    }
+
+    .detail-value {
+      font-weight: 650;
+      font-size: 1rem;
+    }
+
+    .driver-section, .cable-section {
+      background: #f5f9ff;
+      border-radius: 18px;
+      padding: 16px 16px;
+      margin-top: 12px;
+    }
+
+    .section-title {
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: #004b9a;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1rem;
+    }
+
+    .cable-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 16px;
+      margin-bottom: 16px;
+      background: white;
+      padding: 12px 14px;
+      border-radius: 16px;
+    }
+
+    .cable-filter-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+    }
+
+    .cable-filter-group select {
+      padding: 6px 12px;
+      border-radius: 30px;
+      border: 1px solid #ccd7e2;
+      background: white;
+      font-size: 0.9rem;
+    }
+
+    .cable-result {
+      background: white;
+      border-radius: 16px;
+      padding: 12px 14px;
+      border: 1px solid #d6e3f0;
+      margin-top: 8px;
+    }
+
+    .cable-model {
+      font-weight: 700;
+      font-size: 1rem;
+      color: #0a1c2f;
+    }
+
+    .cable-desc {
+      font-size: 0.8rem;
+      color: #3e5f7e;
+      margin-top: 4px;
+    }
+
+    .empty-result {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 40px 16px;
+      color: #6e8aa3;
+      font-size: 1rem;
+    }
+
+    i {
+      margin-right: 4px;
+    }
+  </style>
+</head>
+<body>
+<div class="app-container">
+  <div class="header">
+    <h1><i class="fas fa-microchip"></i> 1S系列 · 伺服选型</h1>
+    <div class="sub">AC伺服马达/驱动器 · 无电池ABS · EtherCAT · 23位编码器</div>
+  </div>
+
+  <div class="filter-panel">
+    <div class="filter-header">
+      <h3><i class="fas fa-sliders-h"></i> 参数筛选 (每行单选)</h3>
+      <button class="reset-btn" id="resetFiltersBtn"><i class="fas fa-undo-alt"></i> 重置所选</button>
+    </div>
+
+    <div class="filter-group">
+      <div class="label"><i class="fas fa-cogs"></i> 伺服马达类型</div>
+      <div class="filter-options" id="filter-motorType"></div>
+    </div>
+    <div class="filter-group">
+      <div class="label"><i class="fas fa-bolt"></i> 额定输出 (kW)</div>
+      <div class="filter-options" id="filter-outputCode"></div>
+    </div>
+    <div class="filter-group">
+      <div class="label"><i class="fas fa-tachometer-alt"></i> 额定转速 (rpm)</div>
+      <div class="filter-options" id="filter-speedCode"></div>
+    </div>
+    <div class="filter-group">
+      <div class="label"><i class="fas fa-charging-station"></i> 马达电源规格</div>
+      <div class="filter-options" id="filter-powerSupply"></div>
+    </div>
+    <div class="filter-group">
+      <div class="label"><i class="fas fa-lock"></i> 制动器</div>
+      <div class="filter-options" id="filter-brake"></div>
+    </div>
+    <div class="filter-group">
+      <div class="label"><i class="fas fa-oil-can"></i> 油封</div>
+      <div class="filter-options" id="filter-oilSeal"></div>
+    </div>
+    <div class="filter-group">
+      <div class="label"><i class="fas fa-cog"></i> 键槽/螺纹</div>
+      <div class="filter-options" id="filter-keyway"></div>
+    </div>
+  </div>
+
+  <div class="result-toolbar">
+    <span class="result-count" id="resultCount">加载中...</span>
+    <span style="font-size:0.85rem; color:#5b738b;"><i class="far fa-hand-pointer"></i> 点击卡片查看详情及线缆选型</span>
+  </div>
+
+  <div class="card-grid" id="cardContainer"></div>
+  <div class="pagination" id="pagination"></div>
+</div>
+
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h2 id="modalModel">R88M-...</h2>
+      <button class="modal-close" id="closeModalBtn"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+  (function(){
+    "use strict";
+
+    // ---------- 驱动器数据 ----------
+    const driverData = [
+      { model:"R88D-1SN01L-ECT", voltageClass:"AC100V", maxMotorPower:0.1, outputCurrent:1.5 },
+      { model:"R88D-1SN02L-ECT", voltageClass:"AC100V", maxMotorPower:0.2, outputCurrent:2.5 },
+      { model:"R88D-1SN04L-ECT", voltageClass:"AC100V", maxMotorPower:0.4, outputCurrent:4.8 },
+      { model:"R88D-1SN01H-ECT", voltageClass:"AC200V", maxMotorPower:0.1, outputCurrent:0.8 },
+      { model:"R88D-1SN02H-ECT", voltageClass:"AC200V", maxMotorPower:0.2, outputCurrent:1.5 },
+      { model:"R88D-1SN04H-ECT", voltageClass:"AC200V", maxMotorPower:0.4, outputCurrent:2.5 },
+      { model:"R88D-1SN08H-ECT", voltageClass:"AC200V", maxMotorPower:0.75, outputCurrent:4.6 },
+      { model:"R88D-1SN10H-ECT", voltageClass:"AC200V", maxMotorPower:1.0, outputCurrent:7.7 },
+      { model:"R88D-1SN15H-ECT", voltageClass:"AC200V", maxMotorPower:1.5, outputCurrent:9.7 },
+      { model:"R88D-1SN20H-ECT", voltageClass:"AC200V", maxMotorPower:2.0, outputCurrent:16.2 },
+      { model:"R88D-1SN30H-ECT", voltageClass:"AC200V", maxMotorPower:3.0, outputCurrent:22.3 },
+      { model:"R88D-1SN55H-ECT", voltageClass:"AC200V", maxMotorPower:5.5, outputCurrent:28.6 },
+      { model:"R88D-1SN75H-ECT", voltageClass:"AC200V", maxMotorPower:7.5, outputCurrent:42.0 },
+      { model:"R88D-1SN150H-ECT", voltageClass:"AC200V", maxMotorPower:15.0, outputCurrent:70.0 },
+      { model:"R88D-1SN06F-ECT", voltageClass:"AC400V", maxMotorPower:0.6, outputCurrent:1.8 },
+      { model:"R88D-1SN10F-ECT", voltageClass:"AC400V", maxMotorPower:1.0, outputCurrent:4.1 },
+      { model:"R88D-1SN15F-ECT", voltageClass:"AC400V", maxMotorPower:1.5, outputCurrent:4.7 },
+      { model:"R88D-1SN20F-ECT", voltageClass:"AC400V", maxMotorPower:2.0, outputCurrent:7.8 },
+      { model:"R88D-1SN30F-ECT", voltageClass:"AC400V", maxMotorPower:3.0, outputCurrent:11.3 },
+      { model:"R88D-1SN55F-ECT", voltageClass:"AC400V", maxMotorPower:5.5, outputCurrent:14.5 },
+      { model:"R88D-1SN75F-ECT", voltageClass:"AC400V", maxMotorPower:7.5, outputCurrent:22.6 },
+      { model:"R88D-1SN150F-ECT", voltageClass:"AC400V", maxMotorPower:15.0, outputCurrent:33.9 },
+    ];
+
+    function findDriver(motorVoltage, motorPower) {
+      const candidates = driverData.filter(d => d.voltageClass === motorVoltage && d.maxMotorPower >= motorPower);
+      if (!candidates.length) return null;
+      candidates.sort((a,b) => a.maxMotorPower - b.maxMotorPower);
+      return candidates[0];
+    }
+
+    // ---------- 线缆数据集 ----------
+        // ---------- 线缆数据集（优化版）----------
+    // 编码器电缆
+    const encoderCables = [
+      // 小型 (50W-750W, 3000r/min, 100V/200V)
+      { type:'标准', voltage:'AC100V/AC200V', powerRange:[0.05,0.75], speed:3000, baseModel:'R88A-CR1A', suffix:'', lengths:[3,5,10,15,20,30,40,50] },
+      { type:'耐弯曲', voltage:'AC100V/AC200V', powerRange:[0.05,0.75], speed:3000, baseModel:'R88A-CR1A', suffix:'C', lengths:[3,5,10,15,20,30,40] }, // 注意耐弯曲后缀为CF需单独处理，见下文
+      // 中型 (1kW-3kW, 3000r/min, 200V/400V)
+      { type:'标准', voltage:'AC200V/AC400V', powerRange:[1.0,3.0], speed:3000, baseModel:'R88A-CR1B', suffix:'N', lengths:[3,5,10,15,20,30,40,50] },
+      { type:'耐弯曲', voltage:'AC200V/AC400V', powerRange:[1.0,3.0], speed:3000, baseModel:'R88A-CR1B', suffix:'NF', lengths:[3,5,10,15,20,30,40] },
+      // 大型 (4kW以上, 3000r/min 或 1500r/min, 200V/400V)
+      { type:'标准', voltage:'AC200V/AC400V', powerRange:[4.0,15.0], speed:[1500,3000], baseModel:'R88A-CR1B', suffix:'V', lengths:[3,5,10,15,20,30,40,50] },
+      { type:'耐弯曲', voltage:'AC200V/AC400V', powerRange:[4.0,15.0], speed:[1500,3000], baseModel:'R88A-CR1B', suffix:'VF', lengths:[3,5,10,15,20,30,40,50] },
+      // 特殊：2000r/min 和 1000r/min 马达也使用中型电缆（手册P82-84）
+      { type:'标准', voltage:'AC200V/AC400V', powerRange:[0.4,3.0], speed:[2000,1000], baseModel:'R88A-CR1B', suffix:'N', lengths:[3,5,10,15,20,30,40,50] },
+      { type:'耐弯曲', voltage:'AC200V/AC400V', powerRange:[0.4,3.0], speed:[2000,1000], baseModel:'R88A-CR1B', suffix:'NF', lengths:[3,5,10,15,20,30,40] },
+    ];
+
+    // 制动电缆 (仅适用于3000r/min, 100W-750W, 100V/200V, 带制动)
+    const brakeCables = [
+      { type:'标准', voltage:'AC100V/AC200V', powerRange:[0.1,0.75], speed:3000, baseModel:'R88A-CA1A', suffix:'B', lengths:[3,5,10,15,20,30,40,50] },
+      { type:'耐弯曲', voltage:'AC100V/AC200V', powerRange:[0.1,0.75], speed:3000, baseModel:'R88A-CA1A', suffix:'BF', lengths:[3,5,10,15,20,30,40,50] },
+    ];
+
+    // 动力电缆
+    const powerCables = [
+      // 系列A: 100V/200V, 100W-750W, 3000r/min (注意50W不适用动力电缆，但手册中动力电缆从100W开始)
+      { type:'标准', voltage:'AC100V/AC200V', powerRange:[0.1,0.75], speed:3000, withBrake:false, baseModel:'R88A-CA1A', suffix:'S', lengths:[3,5,10,15,20,30,40,50] },
+      { type:'标准', voltage:'AC100V/AC200V', powerRange:[0.1,0.75], speed:3000, withBrake:true,  baseModel:'R88A-CA1A', suffix:'B', lengths:[3,5,10,15,20,30,40,50] },
+      { type:'耐弯曲', voltage:'AC100V/AC200V', powerRange:[0.1,0.75], speed:3000, withBrake:false, baseModel:'R88A-CA1A', suffix:'SF', lengths:[3,5,10,15,20,30,40] },
+      { type:'耐弯曲', voltage:'AC100V/AC200V', powerRange:[0.1,0.75], speed:3000, withBrake:true,  baseModel:'R88A-CA1A', suffix:'BF', lengths:[3,5,10,15,20,30,40] },
+      // 系列B: 200V, 1kW, 3000/2000/1000r/min
+      { type:'标准', voltage:'AC200V', powerRange:[1.0,1.0], speed:[3000,2000,1000], withBrake:false, baseModel:'R88A-CA1B', suffix:'S', lengths:[3,5,10,15,20,30,40,50] },
+      { type:'标准', voltage:'AC200V', powerRange:[1.0,1.0], speed:[3000,2000,1000], withBrake:true,  baseModel:'R88A-CA1B', suffix:'B', lengths:[3,5,10,15,20,30,40,50] },
+      { type:'耐弯曲', voltage:'AC200V', powerRange:[1.0,1.0], speed:[3000,2000,1000], withBrake:false, baseModel:'R88A-CA1B', suffix:'SF', lengths:[3,5,10,15,20,30,40] },
+      { type:'耐弯曲', voltage:'AC200V', powerRange:[1.0,1.0], speed:[3000,2000,1000], withBrake:true,  baseModel:'R88A-CA1B', suffix:'BF', lengths:[3,5,10,15,20,30,40] },
+      // 系列C: 200V, 1.5kW, 3000r/min (以及2000r/min 1.5kW)
+      { type:'标准', voltage:'AC200V', powerRange:[1.5,1.5], speed:[3000,2000], withBrake:false, baseModel:'R88A-CA1C', suffix:'S', lengths:[3,5,10,15,20,30,40,50] },
+      { type:'标准', voltage:'AC200V', powerRange:[1.5,1.5], speed:[3000,2000], withBrake:true,  baseModel:'R88A-CA1C', suffix:'B', lengths:[3,5,10,15,20,30,40,50] },
+      { type:'耐弯曲', voltage:'AC200V', powerRange:[1.5,1.5], speed:[3000,2000], withBrake:false, baseModel:'R88A-CA1C', suffix:'SF', lengths:[3,5,10,15,20,30,40] },
+      { type:'耐弯曲', voltage:'AC200V', powerRange:[1.5,1.5], speed:[3000,2000], withBrake:true,  baseModel:'R88A-CA1C', suffix:'BF', lengths:[3,5,10,15,20,30,40] },
+      // 系列D: 400V, 750W-2kW, 3000/2000/1000r/min
+      { type:'标准', voltage:'AC400V', powerRange:[0.75,2.0], speed:[3000,2000,1000], withBrake:false, baseModel:'R88A-CA1D', suffix:'S', lengths:[3,5,10,15,20,30,40,50] },
+      { type:'标准', voltage:'AC400V', powerRange:[0.75,2.0], speed:[3000,2000,1000], withBrake:true,  baseModel:'R88A-CA1D', suffix:'B', lengths:[3,5,10,15,20,30,40,50] },
+      { type:'耐弯曲', voltage:'AC400V', powerRange:[0.75,2.0], speed:[3000,2000,1000], withBrake:false, baseModel:'R88A-CA1D', suffix:'SF', lengths:[3,5,10,15,20,30,40] },
+      { type:'耐弯曲', voltage:'AC400V', powerRange:[0.75,2.0], speed:[3000,2000,1000], withBrake:true,  baseModel:'R88A-CA1D', suffix:'BF', lengths:[3,5,10,15,20,30,40] },
+      // 系列E: 200V/400V, 2kW(200V)/3kW, 2000/3000r/min, 1000r/min(2kW/3kW)
+      { type:'标准', voltage:'AC200V/AC400V', powerRange:[2.0,3.0], speed:[2000,3000,1000], withBrake:false, baseModel:'R88A-CA1E', suffix:'S', lengths:[3,5,10,15,20,30,40,50] },
+      { type:'标准', voltage:'AC200V/AC400V', powerRange:[2.0,3.0], speed:[2000,3000,1000], withBrake:true,  baseModel:'R88A-CA1E', suffix:'B', lengths:[3,5,10,15,20,30,40,50] },
+      { type:'耐弯曲', voltage:'AC200V/AC400V', powerRange:[2.0,3.0], speed:[2000,3000,1000], withBrake:false, baseModel:'R88A-CA1E', suffix:'SF', lengths:[3,5,10,15,20,30,40] },
+      { type:'耐弯曲', voltage:'AC200V/AC400V', powerRange:[2.0,3.0], speed:[2000,3000,1000], withBrake:true,  baseModel:'R88A-CA1E', suffix:'BF', lengths:[3,5,10,15,20,30,40] },
+      // 系列F: 200V, 3kW, 1000r/min
+      { type:'标准', voltage:'AC200V', powerRange:[3.0,3.0], speed:1000, withBrake:false, baseModel:'R88A-CA1F', suffix:'S', lengths:[3,5,10,15,20,30,40,50] },
+      { type:'标准', voltage:'AC200V', powerRange:[3.0,3.0], speed:1000, withBrake:true,  baseModel:'R88A-CA1F', suffix:'B', lengths:[3,5,10,15,20,30,40,50] },
+      { type:'耐弯曲', voltage:'AC200V', powerRange:[3.0,3.0], speed:1000, withBrake:false, baseModel:'R88A-CA1F', suffix:'SF', lengths:[3,5,10,15,20,30,40] },
+      { type:'耐弯曲', voltage:'AC200V', powerRange:[3.0,3.0], speed:1000, withBrake:true,  baseModel:'R88A-CA1F', suffix:'BF', lengths:[3,5,10,15,20,30,40] },
+      // 系列H: 200V/400V, 4kW-5kW, 3000r/min, 1500r/min(4kW/5kW)
+      { type:'标准', voltage:'AC200V/AC400V', powerRange:[4.0,5.0], speed:[1500,3000], withBrake:false, baseModel:'R88A-CA1H', suffix:'S', lengths:[3,5,10,15,20] },
+      { type:'标准', voltage:'AC200V/AC400V', powerRange:[4.0,5.0], speed:[1500,3000], withBrake:true,  baseModel:'R88A-CA1H', suffix:'B', lengths:[3,5,10,15,20] },
+      { type:'耐弯曲', voltage:'AC200V/AC400V', powerRange:[4.0,5.0], speed:[1500,3000], withBrake:false, baseModel:'R88A-CA1H', suffix:'SF', lengths:[3,5,10,15,20] },
+      { type:'耐弯曲', voltage:'AC200V/AC400V', powerRange:[4.0,5.0], speed:[1500,3000], withBrake:true,  baseModel:'R88A-CA1H', suffix:'BF', lengths:[3,5,10,15,20] },
+      // 系列J: 400V, 11kW/15kW, 1500r/min
+      { type:'标准', voltage:'AC400V', powerRange:[11.0,15.0], speed:1500, withBrake:false, baseModel:'R88A-CA1J', suffix:'S', lengths:[3,5,10,15,20] },
+      { type:'标准', voltage:'AC400V', powerRange:[11.0,15.0], speed:1500, withBrake:true,  baseModel:'R88A-CA1J', suffix:'B', lengths:[3,5,10,15,20] },
+      { type:'耐弯曲', voltage:'AC400V', powerRange:[11.0,15.0], speed:1500, withBrake:false, baseModel:'R88A-CA1J', suffix:'SF', lengths:[3,5,10,15,20] },
+      { type:'耐弯曲', voltage:'AC400V', powerRange:[11.0,15.0], speed:1500, withBrake:true,  baseModel:'R88A-CA1J', suffix:'BF', lengths:[3,5,10,15,20] },
+      // 系列K: 200V, 7.5kW/11kW/15kW, 1500r/min
+      { type:'标准', voltage:'AC200V', powerRange:[7.5,15.0], speed:1500, withBrake:false, baseModel:'R88A-CA1K', suffix:'S', lengths:[3,5,10,15,20] },
+      { type:'标准', voltage:'AC200V', powerRange:[7.5,15.0], speed:1500, withBrake:true,  baseModel:'R88A-CA1K', suffix:'B', lengths:[3,5,10,15,20] },
+      { type:'耐弯曲', voltage:'AC200V', powerRange:[7.5,15.0], speed:1500, withBrake:false, baseModel:'R88A-CA1K', suffix:'SF', lengths:[3,5,10,15,20] },
+      { type:'耐弯曲', voltage:'AC200V', powerRange:[7.5,15.0], speed:1500, withBrake:true,  baseModel:'R88A-CA1K', suffix:'BF', lengths:[3,5,10,15,20] },
+    ];
+
+    // 匹配函数（优化电压判断）
+    function matchCables(motor, cableArray) {
+      return cableArray.filter(c => {
+        // 电压匹配：支持单电压或斜杠分隔的多电压
+        const voltages = c.voltage.split('/');
+        if (!voltages.includes(motor.voltage)) return false;
+        
+        // 功率匹配
+        const power = motor.outputPower;
+        if (power < c.powerRange[0] || power > c.powerRange[1]) return false;
+        
+        // 转速匹配：支持单转速或数组
+        if (Array.isArray(c.speed)) {
+          if (!c.speed.includes(motor.speed)) return false;
+        } else {
+          if (c.speed !== motor.speed) return false;
+        }
+        
+        // 制动匹配
+        if (c.withBrake !== undefined && c.withBrake !== motor.hasBrake) return false;
+        
+        // 特殊排除：50W马达不适用制动电缆和部分动力电缆（手册注明）
+        if (motor.outputPower === 0.05) {
+          if (c.baseModel === 'R88A-CA1A' && c.suffix !== '') return false; // 动力电缆A系列不适用50W
+          if (c.baseModel === 'R88A-CA1A' && c.suffix === 'B') return false; // 制动电缆也不适用50W
+        }
+        
+        return true;
+      });
+    }
+
+    function matchCables(motor, cableArray) {
+      return cableArray.filter(c => {
+        if (!c.voltage.includes(motor.voltage.replace('AC',''))) return false;
+        const power = motor.outputPower;
+        if (power < c.powerRange[0] || power > c.powerRange[1]) return false;
+        if (Array.isArray(c.speed)) {
+          if (!c.speed.includes(motor.speed)) return false;
+        } else {
+          if (c.speed !== motor.speed) return false;
+        }
+        if (c.withBrake !== undefined && c.withBrake !== motor.hasBrake) return false;
+        return true;
+      });
+    }
+
+    // ---------- 马达数据 ----------
+    const motorData = [
+  // ========== 3000r/min 马达 (基于手册P76-78，生成所有有效后缀组合) ==========
+  // AC100V 系列 (S)
+  ...(() => {
+    const bases = [
+      { base:'R88M-1M05030S', type:'M', outputCode:'050', power:0.05, flange:40, inertia:0.0418, tRated:0.159, tMax:0.48, iRated:1.20, weight:0.35, brakeInertia:0.0496, brakeWeight:0.59 },
+      { base:'R88M-1M10030S', type:'M', outputCode:'100', power:0.1,  flange:40, inertia:0.0890, tRated:0.318, tMax:0.95, iRated:1.50, weight:0.52, brakeInertia:0.0968, brakeWeight:0.77 },
+      { base:'R88M-1M20030S', type:'M', outputCode:'200', power:0.2,  flange:60, inertia:0.2232, tRated:0.637, tMax:1.91, iRated:2.50, weight:1.0,  brakeInertia:0.2832, brakeWeight:1.3 },
+      { base:'R88M-1M40030S', type:'M', outputCode:'400', power:0.4,  flange:60, inertia:0.4452, tRated:1.27,  tMax:3.8,  iRated:4.8,  weight:1.4,  brakeInertia:0.5052, brakeWeight:1.9 }
+    ];
+    const combos = [
+      { suffix:'',   brake:false, oil:false, key:false },
+      { suffix:'-B', brake:true,  oil:false, key:false },
+      { suffix:'-O', brake:false, oil:true,  key:false },
+      { suffix:'-S2',brake:false, oil:false, key:true  },
+      { suffix:'-BO',brake:true,  oil:true,  key:false },
+      { suffix:'-BS2',brake:true, oil:false, key:true  },
+      { suffix:'-OS2',brake:false,oil:true,  key:true  },
+      { suffix:'-BOS2',brake:true,oil:true,  key:true  }
+    ];
+    return bases.flatMap(b => combos.map(c => ({
+      model: b.base + c.suffix,
+      type: b.type, outputCode: b.outputCode, outputPower: b.power, speedCode:'30', speed:3000,
+      powerSupply:'S', voltage:'AC100V',
+      hasBrake: c.brake, hasOilSeal: c.oil, hasKeyway: c.key,
+      flange: b.flange,
+      inertia: c.brake ? b.brakeInertia : b.inertia,
+      ratedTorque: b.tRated, maxTorque: b.tMax, ratedCurrent: b.iRated,
+      weight: c.brake ? b.brakeWeight : b.weight
+    })));
+  })(),
+
+  // AC200V 中惯量 3000r/min (M 型 50W-750W)
+  ...(() => {
+    const bases = [
+      { base:'R88M-1M05030T', type:'M', outputCode:'050', power:0.05, flange:40, inertia:0.0418, tRated:0.159, tMax:0.56, iRated:0.67, weight:0.35, brakeInertia:0.0496, brakeWeight:0.59 },
+      { base:'R88M-1M10030T', type:'M', outputCode:'100', power:0.1,  flange:40, inertia:0.0890, tRated:0.318, tMax:1.11, iRated:0.84, weight:0.52, brakeInertia:0.0968, brakeWeight:0.77 },
+      { base:'R88M-1M20030T', type:'M', outputCode:'200', power:0.2,  flange:60, inertia:0.2232, tRated:0.637, tMax:2.2,  iRated:1.5,  weight:1.0,  brakeInertia:0.2832, brakeWeight:1.3 },
+      { base:'R88M-1M40030T', type:'M', outputCode:'400', power:0.4,  flange:60, inertia:0.4452, tRated:1.27,  tMax:4.5,  iRated:2.5,  weight:1.4,  brakeInertia:0.5052, brakeWeight:1.9 },
+      { base:'R88M-1M75030T', type:'M', outputCode:'750', power:0.75, flange:80, inertia:1.8242, tRated:2.39,  tMax:8.4,  iRated:4.6,  weight:2.9,  brakeInertia:2.0742, brakeWeight:3.9 }
+    ];
+    const combos = [
+      { suffix:'',   brake:false, oil:false, key:false },{ suffix:'-B', brake:true, oil:false, key:false },{ suffix:'-O', brake:false, oil:true, key:false },{ suffix:'-S2',brake:false, oil:false, key:true },
+      { suffix:'-BO',brake:true, oil:true, key:false },{ suffix:'-BS2',brake:true, oil:false, key:true },{ suffix:'-OS2',brake:false,oil:true, key:true },{ suffix:'-BOS2',brake:true,oil:true, key:true }
+    ];
+    return bases.flatMap(b => combos.map(c => ({
+      model: b.base + c.suffix, type:b.type, outputCode:b.outputCode, outputPower:b.power, speedCode:'30', speed:3000,
+      powerSupply:'T', voltage:'AC200V', hasBrake:c.brake, hasOilSeal:c.oil, hasKeyway:c.key,
+      flange:b.flange, inertia: c.brake ? b.brakeInertia : b.inertia,
+      ratedTorque:b.tRated, maxTorque:b.tMax, ratedCurrent:b.iRated, weight: c.brake ? b.brakeWeight : b.weight
+    })));
+  })(),
+
+  // AC200V 低惯量 3000r/min (L 型 1kW-4.7kW)
+  ...(() => {
+    const bases = [
+      { base:'R88M-1L1K030T', type:'L', outputCode:'1K0', power:1.0, flange:100, inertia:2.1042, tRated:3.18, tMax:9.55, iRated:5.2, weight:5.7, brakeInertia:2.5542, brakeWeight:7.4 },
+      { base:'R88M-1L1K530T', type:'L', outputCode:'1K5', power:1.5, flange:100, inertia:2.1042, tRated:4.77, tMax:14.3, iRated:8.8, weight:5.7, brakeInertia:2.5542, brakeWeight:7.4 },
+      { base:'R88M-1L2K030T', type:'L', outputCode:'2K0', power:2.0, flange:100, inertia:2.4042, tRated:6.37, tMax:19.1, iRated:12.5,weight:6.4, brakeInertia:2.8542, brakeWeight:8.1 },
+      { base:'R88M-1L3K030T', type:'L', outputCode:'3K0', power:3.0, flange:130, inertia:6.8122, tRated:9.55, tMax:28.7, iRated:17.1,weight:11.5,brakeInertia:7.3122, brakeWeight:12.5 },
+      { base:'R88M-1L4K030T', type:'L', outputCode:'4K0', power:4.0, flange:130, inertia:8.8122, tRated:12.7, tMax:38.2, iRated:22.8,weight:13.5,brakeInertia:11.3122,brakeWeight:16 },
+      { base:'R88M-1L4K730T', type:'L', outputCode:'4K7', power:4.7, flange:130, inertia:10.6122,tRated:15.0, tMax:47.7, iRated:25.7,weight:16,  brakeInertia:13.1122,brakeWeight:18.5 }
+    ];
+    const combos = [
+      { suffix:'',   brake:false, oil:false, key:false },{ suffix:'-B', brake:true, oil:false, key:false },{ suffix:'-O', brake:false, oil:true, key:false },{ suffix:'-S2',brake:false, oil:false, key:true },
+      { suffix:'-BO',brake:true, oil:true, key:false },{ suffix:'-BS2',brake:true, oil:false, key:true },{ suffix:'-OS2',brake:false,oil:true, key:true },{ suffix:'-BOS2',brake:true,oil:true, key:true }
+    ];
+    return bases.flatMap(b => combos.map(c => ({
+      model: b.base + c.suffix, type:b.type, outputCode:b.outputCode, outputPower:b.power, speedCode:'30', speed:3000,
+      powerSupply:'T', voltage:'AC200V', hasBrake:c.brake, hasOilSeal:c.oil, hasKeyway:c.key,
+      flange:b.flange, inertia: c.brake ? b.brakeInertia : b.inertia,
+      ratedTorque:b.tRated, maxTorque:b.tMax, ratedCurrent:b.iRated, weight: c.brake ? b.brakeWeight : b.weight
+    })));
+  })(),
+
+  // AC400V 3000r/min (C)
+  ...(() => {
+    const bases = [
+      { base:'R88M-1L75030C', type:'L', outputCode:'750', power:0.75, flange:100, inertia:1.3042, tRated:2.39, tMax:7.16, iRated:3.0, weight:4.1, brakeInertia:1.7542, brakeWeight:5.8 },
+      { base:'R88M-1L1K030C', type:'L', outputCode:'1K0', power:1.0,  flange:100, inertia:2.1042, tRated:3.18, tMax:9.55, iRated:3.0, weight:5.7, brakeInertia:2.5542, brakeWeight:7.4 },
+      { base:'R88M-1L1K530C', type:'L', outputCode:'1K5', power:1.5,  flange:100, inertia:2.1042, tRated:4.77, tMax:14.3, iRated:4.5, weight:5.7, brakeInertia:2.5542, brakeWeight:7.4 },
+      { base:'R88M-1L2K030C', type:'L', outputCode:'2K0', power:2.0,  flange:100, inertia:2.4042, tRated:6.37, tMax:19.1, iRated:6.3, weight:6.4, brakeInertia:2.8542, brakeWeight:8.1 },
+      { base:'R88M-1L3K030C', type:'L', outputCode:'3K0', power:3.0,  flange:130, inertia:6.8122, tRated:9.55, tMax:28.7, iRated:8.7, weight:11.5,brakeInertia:7.3122, brakeWeight:12.5 },
+      { base:'R88M-1L4K030C', type:'L', outputCode:'4K0', power:4.0,  flange:130, inertia:8.8122, tRated:12.7, tMax:38.2, iRated:12.8,weight:13.5,brakeInertia:11.3122,brakeWeight:16 },
+      { base:'R88M-1L5K030C', type:'L', outputCode:'5K0', power:5.0,  flange:130, inertia:10.6122,tRated:15.9, tMax:47.7, iRated:13.6,weight:16,  brakeInertia:13.1122,brakeWeight:18.5 }
+    ];
+    const combos = [
+      { suffix:'',   brake:false, oil:false, key:false },{ suffix:'-B', brake:true, oil:false, key:false },{ suffix:'-O', brake:false, oil:true, key:false },{ suffix:'-S2',brake:false, oil:false, key:true },
+      { suffix:'-BO',brake:true, oil:true, key:false },{ suffix:'-BS2',brake:true, oil:false, key:true },{ suffix:'-OS2',brake:false,oil:true, key:true },{ suffix:'-BOS2',brake:true,oil:true, key:true }
+    ];
+    return bases.flatMap(b => combos.map(c => ({
+      model: b.base + c.suffix, type:b.type, outputCode:b.outputCode, outputPower:b.power, speedCode:'30', speed:3000,
+      powerSupply:'C', voltage:'AC400V', hasBrake:c.brake, hasOilSeal:c.oil, hasKeyway:c.key,
+      flange:b.flange, inertia: c.brake ? b.brakeInertia : b.inertia,
+      ratedTorque:b.tRated, maxTorque:b.tMax, ratedCurrent:b.iRated, weight: c.brake ? b.brakeWeight : b.weight
+    })));
+  })(),
+
+  // 2000r/min 系列 (AC200V T, AC400V C)
+  ...(() => {
+    const basesT = [
+      { base:'R88M-1M1K020T', type:'M', outputCode:'1K0', power:1.0, flange:100, inertia:6.0042, tRated:4.77, tMax:14.3, iRated:5.2, weight:6.6, brakeInertia:6.5042, brakeWeight:8.6 },
+      { base:'R88M-1M1K520T', type:'M', outputCode:'1K5', power:1.5, flange:100, inertia:9.0042, tRated:7.16, tMax:21.5, iRated:8.6, weight:8.5, brakeInertia:9.5042, brakeWeight:10.5 },
+      { base:'R88M-1M2K020T', type:'M', outputCode:'2K0', power:2.0, flange:100, inertia:12.2042,tRated:9.55, tMax:28.7, iRated:11.3,weight:10,  brakeInertia:12.7042,brakeWeight:12 },
+      { base:'R88M-1M3K020T', type:'M', outputCode:'3K0', power:3.0, flange:130, inertia:15.3122,tRated:14.3, tMax:43.0, iRated:15.7,weight:12,  brakeInertia:17.4122,brakeWeight:15 }
+    ];
+    const basesC = [
+      { base:'R88M-1M40020C', type:'M', outputCode:'400', power:0.4, flange:80,  inertia:2.5042, tRated:1.91, tMax:5.73, iRated:1.1, weight:3.9, brakeInertia:2.8472, brakeWeight:4.8 },
+      { base:'R88M-1M60020C', type:'M', outputCode:'600', power:0.6, flange:80,  inertia:3.9042, tRated:2.86, tMax:8.59, iRated:1.6, weight:4.7, brakeInertia:4.2472, brakeWeight:5.8 },
+      { base:'R88M-1M1K020C', type:'M', outputCode:'1K0', power:1.0, flange:100, inertia:6.0042, tRated:4.77, tMax:14.3, iRated:2.9, weight:6.6, brakeInertia:6.5042, brakeWeight:8.6 },
+      { base:'R88M-1M1K520C', type:'M', outputCode:'1K5', power:1.5, flange:100, inertia:9.0042, tRated:7.16, tMax:21.5, iRated:4.1, weight:8.8, brakeInertia:9.5042, brakeWeight:10.5 },
+      { base:'R88M-1M2K020C', type:'M', outputCode:'2K0', power:2.0, flange:100, inertia:12.2042,tRated:9.55, tMax:28.7, iRated:5.7, weight:10,  brakeInertia:12.7042,brakeWeight:12 },
+      { base:'R88M-1M3K020C', type:'M', outputCode:'3K0', power:3.0, flange:130, inertia:15.3122,tRated:14.3, tMax:43.0, iRated:8.6, weight:12,  brakeInertia:17.4122,brakeWeight:15 }
+    ];
+    const combos = [
+      { suffix:'',   brake:false, oil:false, key:false },{ suffix:'-B', brake:true, oil:false, key:false },{ suffix:'-O', brake:false, oil:true, key:false },{ suffix:'-S2',brake:false, oil:false, key:true },
+      { suffix:'-BO',brake:true, oil:true, key:false },{ suffix:'-BS2',brake:true, oil:false, key:true },{ suffix:'-OS2',brake:false,oil:true, key:true },{ suffix:'-BOS2',brake:true,oil:true, key:true }
+    ];
+    const tMotors = basesT.flatMap(b => combos.map(c => ({
+      model: b.base + c.suffix, type:b.type, outputCode:b.outputCode, outputPower:b.power, speedCode:'20', speed:2000,
+      powerSupply:'T', voltage:'AC200V', hasBrake:c.brake, hasOilSeal:c.oil, hasKeyway:c.key,
+      flange:b.flange, inertia: c.brake ? b.brakeInertia : b.inertia,
+      ratedTorque:b.tRated, maxTorque:b.tMax, ratedCurrent:b.iRated, weight: c.brake ? b.brakeWeight : b.weight
+    })));
+    const cMotors = basesC.flatMap(b => combos.map(c => ({
+      model: b.base + c.suffix, type:b.type, outputCode:b.outputCode, outputPower:b.power, speedCode:'20', speed:2000,
+      powerSupply:'C', voltage:'AC400V', hasBrake:c.brake, hasOilSeal:c.oil, hasKeyway:c.key,
+      flange:b.flange, inertia: c.brake ? b.brakeInertia : b.inertia,
+      ratedTorque:b.tRated, maxTorque:b.tMax, ratedCurrent:b.iRated, weight: c.brake ? b.brakeWeight : b.weight
+    })));
+    return [...tMotors, ...cMotors];
+  })(),
+
+  // 1500r/min 马达 (AC200V T, AC400V C) 注：手册中部分功率无带制动数据，但根据规则仍可组合，这里按规则生成
+  ...(() => {
+    const basesT = [
+      { base:'R88M-1M4K015T', type:'M', outputCode:'4K0', power:4.0, flange:130, inertia:54.0122, tRated:25.5, tMax:75.0, iRated:25.7, weight:21, brakeInertia:60.0122, brakeWeight:26 },
+      { base:'R88M-1M5K015T', type:'M', outputCode:'5K0', power:5.0, flange:130, inertia:77.0122, tRated:31.8, tMax:95.0, iRated:25.8, weight:29, brakeInertia:83.0122, brakeWeight:34 },
+      { base:'R88M-1M7K515T', type:'M', outputCode:'7K5', power:7.5, flange:180, inertia:113.0122,tRated:47.8, tMax:119,  iRated:41.2, weight:39, brakeInertia:118.0122,brakeWeight:45 },
+      { base:'R88M-1M11K015T',type:'M', outputCode:'11K',power:11.0,flange:180, inertia:229.0122,tRated:70.0, tMax:175,  iRated:57,   weight:63, brakeInertia:253.0122,brakeWeight:73 },
+      { base:'R88M-1M15K015T',type:'M', outputCode:'15K',power:15.0,flange:180, inertia:340.0122,tRated:95.5, tMax:224,  iRated:60.7, weight:85, brakeInertia:365.0122,brakeWeight:99 }
+    ];
+    const basesC = [
+      { base:'R88M-1M4K015C', type:'M', outputCode:'4K0', power:4.0, flange:130, inertia:54.0122, tRated:25.5, tMax:75.0, iRated:12.8, weight:21, brakeInertia:60.0122, brakeWeight:26 },
+      { base:'R88M-1M5K515C', type:'M', outputCode:'5K5', power:5.5, flange:130, inertia:77.0122, tRated:35.0, tMax:95.0, iRated:14.0, weight:29, brakeInertia:83.0122, brakeWeight:34 },
+      { base:'R88M-1M7K515C', type:'M', outputCode:'7K5', power:7.5, flange:180, inertia:113.0122,tRated:47.8, tMax:119,  iRated:22.0, weight:39, brakeInertia:118.0122,brakeWeight:45 },
+      { base:'R88M-1M11K015C',type:'M', outputCode:'11K',power:11.0,flange:180, inertia:229.0122,tRated:70.0, tMax:175,  iRated:31.4, weight:63, brakeInertia:253.0122,brakeWeight:73 },
+      { base:'R88M-1M15K015C',type:'M', outputCode:'15K',power:15.0,flange:180, inertia:340.0122,tRated:95.5, tMax:224,  iRated:33.3, weight:85, brakeInertia:365.0122,brakeWeight:99 }
+    ];
+    const combos = [
+      { suffix:'',   brake:false, oil:false, key:false },{ suffix:'-B', brake:true, oil:false, key:false },{ suffix:'-O', brake:false, oil:true, key:false },{ suffix:'-S2',brake:false, oil:false, key:true },
+      { suffix:'-BO',brake:true, oil:true, key:false },{ suffix:'-BS2',brake:true, oil:false, key:true },{ suffix:'-OS2',brake:false,oil:true, key:true },{ suffix:'-BOS2',brake:true,oil:true, key:true }
+    ];
+    const tMotors = basesT.flatMap(b => combos.map(c => ({
+      model: b.base + c.suffix, type:b.type, outputCode:b.outputCode, outputPower:b.power, speedCode:'15', speed:1500,
+      powerSupply:'T', voltage:'AC200V', hasBrake:c.brake, hasOilSeal:c.oil, hasKeyway:c.key,
+      flange:b.flange, inertia: c.brake ? b.brakeInertia : b.inertia,
+      ratedTorque:b.tRated, maxTorque:b.tMax, ratedCurrent:b.iRated, weight: c.brake ? b.brakeWeight : b.weight
+    })));
+    const cMotors = basesC.flatMap(b => combos.map(c => ({
+      model: b.base + c.suffix, type:b.type, outputCode:b.outputCode, outputPower:b.power, speedCode:'15', speed:1500,
+      powerSupply:'C', voltage:'AC400V', hasBrake:c.brake, hasOilSeal:c.oil, hasKeyway:c.key,
+      flange:b.flange, inertia: c.brake ? b.brakeInertia : b.inertia,
+      ratedTorque:b.tRated, maxTorque:b.tMax, ratedCurrent:b.iRated, weight: c.brake ? b.brakeWeight : b.weight
+    })));
+    return [...tMotors, ...cMotors];
+  })(),
+
+  // 1000r/min 马达 (AC200V T, AC400V C)
+  ...(() => {
+    const basesT = [
+      { base:'R88M-1M90010T', type:'M', outputCode:'900', power:0.9, flange:100, inertia:9.0042, tRated:8.59, tMax:19.3, iRated:6.7, weight:8.5, brakeInertia:9.5042, brakeWeight:10.5 },
+      { base:'R88M-1M2K010T', type:'M', outputCode:'2K0', power:2.0, flange:130, inertia:40.0122,tRated:19.1, tMax:47.7, iRated:14.4,weight:18,  brakeInertia:45.1122,brakeWeight:22 },
+      { base:'R88M-1M3K010T', type:'M', outputCode:'3K0', power:3.0, flange:130, inertia:68.0122,tRated:28.7, tMax:71.7, iRated:21.2,weight:28,  brakeInertia:73.1122,brakeWeight:33 }
+    ];
+    const basesC = [
+      { base:'R88M-1M90010C', type:'M', outputCode:'900', power:0.9, flange:100, inertia:9.0042, tRated:8.59, tMax:19.3, iRated:3.6, weight:8.5, brakeInertia:9.5042, brakeWeight:10.5 },
+      { base:'R88M-1M2K010C', type:'M', outputCode:'2K0', power:2.0, flange:130, inertia:40.0122,tRated:19.1, tMax:47.7, iRated:7.1, weight:18,  brakeInertia:45.1122,brakeWeight:22 },
+      { base:'R88M-1M3K010C', type:'M', outputCode:'3K0', power:3.0, flange:130, inertia:68.0122,tRated:28.7, tMax:71.7, iRated:10.6,weight:28,  brakeInertia:73.1122,brakeWeight:33 }
+    ];
+    const combos = [
+      { suffix:'',   brake:false, oil:false, key:false },{ suffix:'-B', brake:true, oil:false, key:false },{ suffix:'-O', brake:false, oil:true, key:false },{ suffix:'-S2',brake:false, oil:false, key:true },
+      { suffix:'-BO',brake:true, oil:true, key:false },{ suffix:'-BS2',brake:true, oil:false, key:true },{ suffix:'-OS2',brake:false,oil:true, key:true },{ suffix:'-BOS2',brake:true,oil:true, key:true }
+    ];
+    const tMotors = basesT.flatMap(b => combos.map(c => ({
+      model: b.base + c.suffix, type:b.type, outputCode:b.outputCode, outputPower:b.power, speedCode:'10', speed:1000,
+      powerSupply:'T', voltage:'AC200V', hasBrake:c.brake, hasOilSeal:c.oil, hasKeyway:c.key,
+      flange:b.flange, inertia: c.brake ? b.brakeInertia : b.inertia,
+      ratedTorque:b.tRated, maxTorque:b.tMax, ratedCurrent:b.iRated, weight: c.brake ? b.brakeWeight : b.weight
+    })));
+    const cMotors = basesC.flatMap(b => combos.map(c => ({
+      model: b.base + c.suffix, type:b.type, outputCode:b.outputCode, outputPower:b.power, speedCode:'10', speed:1000,
+      powerSupply:'C', voltage:'AC400V', hasBrake:c.brake, hasOilSeal:c.oil, hasKeyway:c.key,
+      flange:b.flange, inertia: c.brake ? b.brakeInertia : b.inertia,
+      ratedTorque:b.tRated, maxTorque:b.tMax, ratedCurrent:b.iRated, weight: c.brake ? b.brakeWeight : b.weight
+    })));
+    return [...tMotors, ...cMotors];
+  })(),
+
+  // 增量式编码器马达 (H) 3000r/min (手册P81)
+  ...(() => {
+    const bases = [
+      { base:'R88M-1M10030H', type:'M', outputCode:'100', power:0.1, flange:40, inertia:0.089,  tRated:0.318, tMax:1.11, iRated:0.84, weight:0.52, brakeInertia:0.0968, brakeWeight:0.77 },
+      { base:'R88M-1M20030H', type:'M', outputCode:'200', power:0.2, flange:60, inertia:0.2232, tRated:0.637, tMax:2.2,  iRated:1.5,  weight:1.0,  brakeInertia:0.2832, brakeWeight:1.3 },
+      { base:'R88M-1M40030H', type:'M', outputCode:'400', power:0.4, flange:60, inertia:0.4452, tRated:1.27,  tMax:4.5,  iRated:2.5,  weight:1.4,  brakeInertia:0.5052, brakeWeight:1.9 },
+      { base:'R88M-1M75030H', type:'M', outputCode:'750', power:0.75,flange:80, inertia:1.8242, tRated:2.39,  tMax:8.4,  iRated:4.6,  weight:2.9,  brakeInertia:2.0742, brakeWeight:3.9 },
+      { base:'R88M-1L1K030H', type:'L', outputCode:'1K0', power:1.0, flange:100,inertia:2.1042, tRated:3.18,  tMax:9.55, iRated:5.2,  weight:5.7,  brakeInertia:2.5542, brakeWeight:7.4 },
+      { base:'R88M-1L1K530H', type:'L', outputCode:'1K5', power:1.5, flange:100,inertia:2.1042, tRated:4.77,  tMax:14.3, iRated:8.8,  weight:5.7,  brakeInertia:2.5542, brakeWeight:7.4 }
+    ];
+    // 增量式通常带键槽，后缀可以是 -S2, -BS2, -OS2, -BOS2 等，这里生成常见组合
+    const combos = [
+      { suffix:'-S2',   brake:false, oil:false, key:true },
+      { suffix:'-BS2',  brake:true,  oil:false, key:true },
+      { suffix:'-OS2',  brake:false, oil:true,  key:true },
+      { suffix:'-BOS2', brake:true,  oil:true,  key:true }
+    ];
+    return bases.flatMap(b => combos.map(c => ({
+      model: b.base + c.suffix, type:b.type, outputCode:b.outputCode, outputPower:b.power, speedCode:'30', speed:3000,
+      powerSupply:'H', voltage:'AC200V', hasBrake:c.brake, hasOilSeal:c.oil, hasKeyway:c.key,
+      flange:b.flange, inertia: c.brake ? b.brakeInertia : b.inertia,
+      ratedTorque:b.tRated, maxTorque:b.tMax, ratedCurrent:b.iRated, weight: c.brake ? b.brakeWeight : b.weight
+    })));
+  })(),
+];
+
+
+
+    // 状态
+    const filterState = { motorType:null, outputCode:null, speedCode:null, powerSupply:null, brake:null, oilSeal:null, keyway:null };
+    let filteredMotors = [...motorData];
+    let currentPage = 1;
+    const itemsPerPage = 8;
+
+    const motorTypes = [...new Set(motorData.map(m => m.type))].sort();
+    const outputCodes = [...new Set(motorData.map(m => m.outputCode))]
+  .filter(code => getPowerFromCode(code) > 0)
+  .sort((a, b) => getPowerFromCode(a) - getPowerFromCode(b));
+    const speedCodes = [...new Set(motorData.map(m => m.speedCode))].sort();
+    const powerSupplies = [...new Set(motorData.map(m => m.powerSupply))].sort();
+
+    function getPowerFromCode(code) {
+  const map = {
+    '050': 0.05,
+    '100': 0.1,
+    '200': 0.2,
+    '400': 0.4,
+    '600': 0.6,
+    '750': 0.75,
+    '900': 0.9,
+    '1K0': 1.0,
+    '1K5': 1.5,
+    '2K0': 2.0,
+    '3K0': 3.0,
+    '4K0': 4.0,
+    '4K7': 4.7,
+    '5K0': 5.0,
+    '5K5': 5.5,
+    '7K5': 7.5,
+    '11K': 11.0,
+    '15K': 15.0
+  };
+  return map[code] || 0;
+}
+
+    function renderFilterChips() {
+      const containers = {
+        motorType: document.getElementById('filter-motorType'),
+        outputCode: document.getElementById('filter-outputCode'),
+        speedCode: document.getElementById('filter-speedCode'),
+        powerSupply: document.getElementById('filter-powerSupply'),
+        brake: document.getElementById('filter-brake'),
+        oilSeal: document.getElementById('filter-oilSeal'),
+        keyway: document.getElementById('filter-keyway')
+      };
+      
+      for (let key in containers) containers[key].innerHTML = '';
+
+      function makeChip(text, value, group, icon = null) {
+        const chip = document.createElement('span');
+        chip.className = 'filter-chip';
+        if (icon) chip.innerHTML = `<i class="fas ${icon}"></i>${text}`;
+        else chip.textContent = text;
+        chip.dataset.group = group;
+        chip.dataset.value = String(value);
+        chip.addEventListener('click', () => handleSingleSelect(group, String(value), chip));
+        return chip;
+      }
+
+      motorTypes.forEach(v => {
+        let label = v === 'L' ? 'L (低惯量)' : 'M (中惯量)';
+        containers.motorType.appendChild(makeChip(label, v, 'motorType'));
+      });
+      outputCodes.forEach(code => {
+        const power = getPowerFromCode(code);
+        containers.outputCode.appendChild(makeChip(`${power} kW`, code, 'outputCode'));
+      });
+      speedCodes.forEach(v => {
+        let label = v + '00 rpm';
+        containers.speedCode.appendChild(makeChip(label, v, 'speedCode'));
+      });
+      powerSupplies.forEach(v => {
+        let label = v;
+        if(v==='S') label = 'S (AC100V)';
+        else if(v==='T') label = 'T (AC200V)';
+        else if(v==='C') label = 'C (AC400V)';
+        else if(v==='H') label = 'H (AC200V增量)';
+        containers.powerSupply.appendChild(makeChip(label, v, 'powerSupply'));
+      });
+      
+      const brakeOptions = [
+        { value: 'true', label: '带制动器', icon: 'fa-lock' },
+        { value: 'false', label: '无制动器', icon: 'fa-lock-open' }
+      ];
+      const oilSealOptions = [
+        { value: 'true', label: '带油封', icon: 'fa-check-circle' },
+        { value: 'false', label: '无油封', icon: 'fa-circle' }
+      ];
+      const keywayOptions = [
+        { value: 'true', label: '带键槽/螺纹', icon: 'fa-cog' },
+        { value: 'false', label: '直轴', icon: 'fa-arrows-alt-h' }
+      ];
+      brakeOptions.forEach(opt => containers.brake.appendChild(makeChip(opt.label, opt.value, 'brake', opt.icon)));
+      oilSealOptions.forEach(opt => containers.oilSeal.appendChild(makeChip(opt.label, opt.value, 'oilSeal', opt.icon)));
+      keywayOptions.forEach(opt => containers.keyway.appendChild(makeChip(opt.label, opt.value, 'keyway', opt.icon)));
+      
+      syncActiveChips();
+    }
+
+    function syncActiveChips() {
+      document.querySelectorAll('.filter-chip').forEach(chip => {
+        const group = chip.dataset.group;
+        const val = chip.dataset.value;
+        chip.classList.toggle('active', filterState[group] === val);
+      });
+    }
+
+       function handleSingleSelect(group, value, element) {
+      if (filterState[group] === value) {
+        filterState[group] = null;
+      } else {
+        filterState[group] = value;
+      }
+      syncActiveChips();
+      applyFilters();
+      updateAvailableOptions(); // 新增：每次筛选后更新可选状态
+    }
+
+    function applyFilters() {
+      filteredMotors = motorData.filter(m => {
+        if (filterState.motorType && m.type !== filterState.motorType) return false;
+        if (filterState.outputCode && m.outputCode !== filterState.outputCode) return false;
+        if (filterState.speedCode && m.speedCode !== filterState.speedCode) return false;
+        if (filterState.powerSupply && m.powerSupply !== filterState.powerSupply) return false;
+        if (filterState.brake !== null && m.hasBrake !== (filterState.brake === 'true')) return false;
+        if (filterState.oilSeal !== null && m.hasOilSeal !== (filterState.oilSeal === 'true')) return false;
+        if (filterState.keyway !== null && m.hasKeyway !== (filterState.keyway === 'true')) return false;
+        return true;
+      });
+      currentPage = 1;
+      renderCardsAndPagination();
+    }
+
+    // 根据当前筛选状态计算各选项是否可用（有匹配产品）
+    function updateAvailableOptions() {
+      const groups = ['motorType', 'outputCode', 'speedCode', 'powerSupply', 'brake', 'oilSeal', 'keyway'];
+      
+      groups.forEach(group => {
+        const chips = document.querySelectorAll(`.filter-chip[data-group="${group}"]`);
+        chips.forEach(chip => {
+          const value = chip.dataset.value;
+          // 模拟：仅将此组设为该值，其他组保持现有选中状态
+          const testState = { ...filterState };
+          testState[group] = value;
+          
+          const hasResults = motorData.some(m => {
+            if (testState.motorType && m.type !== testState.motorType) return false;
+            if (testState.outputCode && m.outputCode !== testState.outputCode) return false;
+            if (testState.speedCode && m.speedCode !== testState.speedCode) return false;
+            if (testState.powerSupply && m.powerSupply !== testState.powerSupply) return false;
+            if (testState.brake !== null && m.hasBrake !== (testState.brake === 'true')) return false;
+            if (testState.oilSeal !== null && m.hasOilSeal !== (testState.oilSeal === 'true')) return false;
+            if (testState.keyway !== null && m.hasKeyway !== (testState.keyway === 'true')) return false;
+            return true;
+          });
+          
+          if (hasResults) {
+            chip.classList.remove('disabled');
+          } else {
+            chip.classList.add('disabled');
+          }
+        });
+      });
+    }
+
+        function resetFilters() {
+      for (let key in filterState) filterState[key] = null;
+      syncActiveChips();
+      filteredMotors = [...motorData];
+      currentPage = 1;
+      renderCardsAndPagination();
+      updateAvailableOptions(); // 重置后更新可选状态
+    }
+
+    function renderCardsAndPagination() {
+      const container = document.getElementById('cardContainer');
+      const countSpan = document.getElementById('resultCount');
+      const total = filteredMotors.length;
+      countSpan.innerHTML = `<i class="fas fa-cube"></i> 共 ${total} 款产品`;
+
+      const start = (currentPage - 1) * itemsPerPage;
+      const pageItems = filteredMotors.slice(start, start + itemsPerPage);
+
+      if (pageItems.length === 0) {
+        container.innerHTML = `<div class="empty-result"><i class="far fa-search"></i><br>没有匹配的伺服马达</div>`;
+      } else {
+        container.innerHTML = pageItems.map(m => {
+          const brakeText = m.hasBrake ? '带制动' : '无制动';
+          const brakeIcon = m.hasBrake ? 'fa-lock' : 'fa-lock-open';
+          const keyText = m.hasKeyway ? '键槽' : '直轴';
+          return `
+            <div class="motor-card" data-model="${m.model}">
+              <div class="card-header">
+                <span class="motor-model">${m.model}</span>
+                <span class="badge-voltage">${m.powerSupply}</span>
+              </div>
+              <div class="card-specs">
+                <div class="spec-item"><span class="spec-label">功率</span><span class="spec-value">${m.outputPower}<span class="spec-unit">kW</span></span></div>
+                <div class="spec-item"><span class="spec-label">转速</span><span class="spec-value">${m.speed}<span class="spec-unit">rpm</span></span></div>
+                <div class="spec-item"><span class="spec-label">法兰</span><span class="spec-value">${m.flange}<span class="spec-unit">mm</span></span></div>
+              </div>
+              <div class="card-footer">
+                <div class="feature-tags">
+                  <span class="tag"><i class="fas ${brakeIcon}"></i> ${brakeText}</span>
+                  ${m.hasOilSeal ? '<span class="tag"><i class="fas fa-oil-can"></i> 油封</span>' : ''}
+                  <span class="tag"><i class="fas fa-cog"></i> ${keyText}</span>
+                </div>
+                <span class="detail-arrow"><i class="fas fa-chevron-right"></i></span>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      document.querySelectorAll('.motor-card').forEach(card => {
+        card.addEventListener('click', () => {
+          const model = card.dataset.model;
+          const motor = motorData.find(m => m.model === model);
+          if (motor) showModal(motor);
+        });
+      });
+
+      renderPagination(total);
+    }
+
+    function renderPagination(total) {
+      const paginationDiv = document.getElementById('pagination');
+      const totalPages = Math.ceil(total / itemsPerPage);
+      if (totalPages <= 1) { paginationDiv.innerHTML = ''; return; }
+      let html = `<div class="page-btn ${currentPage === 1 ? 'disabled' : ''}" data-page="prev"><i class="fas fa-chevron-left"></i></div>`;
+      const maxVisible = 5;
+      let startPage = Math.max(1, currentPage - 2);
+      let endPage = Math.min(totalPages, startPage + maxVisible - 1);
+      if (endPage - startPage < maxVisible - 1) startPage = Math.max(1, endPage - maxVisible + 1);
+      for (let i = startPage; i <= endPage; i++) {
+        html += `<div class="page-btn ${i === currentPage ? 'active-page' : ''}" data-page="${i}">${i}</div>`;
+      }
+      html += `<div class="page-btn ${currentPage === totalPages ? 'disabled' : ''}" data-page="next"><i class="fas fa-chevron-right"></i></div>`;
+      paginationDiv.innerHTML = html;
+      paginationDiv.querySelectorAll('.page-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const page = btn.dataset.page;
+          if (page === 'prev' && currentPage > 1) currentPage--;
+          else if (page === 'next' && currentPage < totalPages) currentPage++;
+          else if (!isNaN(page)) currentPage = parseInt(page);
+          else return;
+          renderCardsAndPagination();
+          window.scrollTo({ top: 300, behavior: 'smooth' });
+        });
+      });
+    }
+
+    const modalOverlay = document.getElementById('modalOverlay');
+    const modalModel = document.getElementById('modalModel');
+    const modalBody = document.getElementById('modalBody');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+
+    function showModal(m) {
+      modalModel.textContent = m.model;
+      const driver = findDriver(m.voltage, m.outputPower);
+      
+      const matchedEncoders = matchCables(m, encoderCables);
+      const matchedBrakes = m.hasBrake ? matchCables(m, brakeCables) : [];
+      const matchedPowers = matchCables(m, powerCables);
+
+      let cablesHtml = `<div class="cable-section"><div class="section-title"><i class="fas fa-network-wired"></i> 推荐线缆 (依据P82-P86)</div>`;
+
+      // 编码器电缆
+      cablesHtml += `<div style="margin-bottom:20px;"><strong><i class="fas fa-code"></i> 编码器电缆</strong>`;
+      if(matchedEncoders.length === 0) cablesHtml += `<p style="color:#999; margin-top:8px;">无匹配编码器电缆</p>`;
+      else {
+        const encTypes = [...new Set(matchedEncoders.map(c=>c.type))];
+        cablesHtml += `<div class="cable-filters"><div class="cable-filter-group">类型: <select id="encTypeSelect">`;
+        encTypes.forEach(t => cablesHtml += `<option>${t}</option>`);
+        cablesHtml += `</select></div><div class="cable-filter-group">长度: <select id="encLengthSelect"></select></div></div><div id="encoderCableResult" class="cable-result">请选择类型和长度</div>`;
+      }
+      cablesHtml += `</div>`;
+
+      // 制动电缆
+      if (m.hasBrake) {
+        cablesHtml += `<div style="margin:20px 0;"><strong><i class="fas fa-lock"></i> 制动电缆</strong>`;
+        if(matchedBrakes.length === 0) cablesHtml += `<p style="color:#999; margin-top:8px;">无独立制动电缆 (可能集成于动力电缆)</p>`;
+        else {
+          const brakeTypes = [...new Set(matchedBrakes.map(c=>c.type))];
+          cablesHtml += `<div class="cable-filters"><div class="cable-filter-group">类型: <select id="brakeTypeSelect">`;
+          brakeTypes.forEach(t => cablesHtml += `<option>${t}</option>`);
+          cablesHtml += `</select></div><div class="cable-filter-group">长度: <select id="brakeLengthSelect"></select></div></div><div id="brakeCableResult" class="cable-result">请选择类型和长度</div>`;
+        }
+        cablesHtml += `</div>`;
+      }
+
+      // 动力电缆
+      cablesHtml += `<div style="margin:20px 0;"><strong><i class="fas fa-bolt"></i> 马达动力电缆</strong>`;
+      if(matchedPowers.length === 0) cablesHtml += `<p style="color:#999; margin-top:8px;">无匹配动力电缆</p>`;
+      else {
+        const powTypes = [...new Set(matchedPowers.map(c=>c.type))];
+        cablesHtml += `<div class="cable-filters"><div class="cable-filter-group">类型: <select id="powTypeSelect">`;
+        powTypes.forEach(t => cablesHtml += `<option>${t}</option>`);
+        cablesHtml += `</select></div><div class="cable-filter-group">长度: <select id="powLengthSelect"></select></div></div><div id="powerCableResult" class="cable-result">请选择类型和长度</div>`;
+      }
+      cablesHtml += `</div></div>`;
+
+      modalBody.innerHTML = `
+               <div class="detail-grid">
+          <div class="detail-item"><div class="detail-label">额定功率</div><div class="detail-value">${m.outputPower} kW</div></div>
+          <div class="detail-item"><div class="detail-label">额定转速</div><div class="detail-value">${m.speed} rpm</div></div>
+          <div class="detail-item"><div class="detail-label">额定扭矩</div><div class="detail-value">${m.ratedTorque} N·m</div></div>
+          <div class="detail-item"><div class="detail-label">最大扭矩</div><div class="detail-value">${m.maxTorque} N·m</div></div>
+          <div class="detail-item"><div class="detail-label">额定电流</div><div class="detail-value">${m.ratedCurrent} A</div></div>
+          <div class="detail-item"><div class="detail-label">转子惯量</div><div class="detail-value">${m.inertia.toFixed(4)} ×10⁻⁴ kg·m²</div></div>
+          <div class="detail-item"><div class="detail-label">法兰框号</div><div class="detail-value">${m.flange} mm</div></div>
+          <div class="detail-item"><div class="detail-label">电源规格</div><div class="detail-value">${m.powerSupply} (${m.voltage})</div></div>
+          <div class="detail-item"><div class="detail-label">额定电压</div><div class="detail-value">${m.voltage}</div></div>
+          <div class="detail-item"><div class="detail-label">制动器</div><div class="detail-value">${m.hasBrake?'带制动':'无制动'}</div></div>
+          <div class="detail-item"><div class="detail-label">油封</div><div class="detail-value">${m.hasOilSeal?'带油封':'无油封'}</div></div>
+          <div class="detail-item"><div class="detail-label">轴规格</div><div class="detail-value">${m.hasKeyway?'键槽/螺纹':'直轴'}</div></div>
+          <div class="detail-item"><div class="detail-label">重量</div><div class="detail-value">${m.weight} kg</div></div>
+        </div>
+        <div class="driver-section">
+          <div class="section-title"><i class="fas fa-microchip"></i> 推荐驱动器</div>
+          ${driver ? `<div style="background:white; border-radius:16px; padding:16px;"><div style="font-weight:700; font-size:1.2rem;">${driver.model}</div><div style="display:flex; gap:20px; margin-top:12px;"><span>电源: ${driver.voltageClass}</span><span>输出电流: ${driver.outputCurrent} A</span><span>适用功率: ≤${driver.maxMotorPower} kW</span></div></div>` : '<p style="color:#999;">无匹配驱动器</p>'}
+        </div>
+        ${cablesHtml}
+      `;
+
+      modalOverlay.classList.add('show');
+
+      // 绑定线缆筛选事件
+      setTimeout(() => {
+        if(matchedEncoders.length) {
+          const encTypeSelect = document.getElementById('encTypeSelect');
+          const encLengthSelect = document.getElementById('encLengthSelect');
+          const encResult = document.getElementById('encoderCableResult');
+          
+          function updateEncLengths() {
+            const type = encTypeSelect.value;
+            const cables = matchedEncoders.filter(c => c.type === type);
+            const lengths = [...new Set(cables.flatMap(c => c.lengths))].sort((a,b)=>a-b);
+            encLengthSelect.innerHTML = lengths.map(l => `<option>${l}m</option>`).join('');
+            updateEncResult();
+          }
+          
+          function updateEncResult() {
+            const type = encTypeSelect.value;
+            const len = parseInt(encLengthSelect.value);
+            const cable = matchedEncoders.find(c => c.type === type);
+            if(cable) {
+              const model = cable.baseModel + len.toString().padStart(3,'0') + (cable.suffix||'');
+              encResult.innerHTML = `<div class="cable-model">${model}</div><div class="cable-desc">${cable.type} · 编码器电缆 · ${len}m</div>`;
+            }
+          }
+          
+          encTypeSelect.addEventListener('change', updateEncLengths);
+          encLengthSelect.addEventListener('change', updateEncResult);
+          updateEncLengths();
+        }
+
+        if(matchedBrakes.length) {
+          const brakeTypeSelect = document.getElementById('brakeTypeSelect');
+          const brakeLengthSelect = document.getElementById('brakeLengthSelect');
+          const brakeResult = document.getElementById('brakeCableResult');
+          
+          function updateBrakeLengths() {
+            const type = brakeTypeSelect.value;
+            const cables = matchedBrakes.filter(c => c.type === type);
+            const lengths = [...new Set(cables.flatMap(c => c.lengths))].sort((a,b)=>a-b);
+            brakeLengthSelect.innerHTML = lengths.map(l => `<option>${l}m</option>`).join('');
+            updateBrakeResult();
+          }
+          
+          function updateBrakeResult() {
+            const type = brakeTypeSelect.value;
+            const len = parseInt(brakeLengthSelect.value);
+            const cable = matchedBrakes.find(c => c.type === type);
+            if(cable) {
+              const model = cable.baseModel + len.toString().padStart(3,'0') + (cable.suffix||'');
+              brakeResult.innerHTML = `<div class="cable-model">${model}</div><div class="cable-desc">${cable.type} · 制动电缆 · ${len}m</div>`;
+            }
+          }
+          
+          if(brakeTypeSelect) {
+            brakeTypeSelect.addEventListener('change', updateBrakeLengths);
+            brakeLengthSelect.addEventListener('change', updateBrakeResult);
+            updateBrakeLengths();
+          }
+        }
+
+        if(matchedPowers.length) {
+          const powTypeSelect = document.getElementById('powTypeSelect');
+          const powLengthSelect = document.getElementById('powLengthSelect');
+          const powResult = document.getElementById('powerCableResult');
+          
+          function updatePowLengths() {
+            const type = powTypeSelect.value;
+            const cables = matchedPowers.filter(c => c.type === type);
+            const lengths = [...new Set(cables.flatMap(c => c.lengths))].sort((a,b)=>a-b);
+            powLengthSelect.innerHTML = lengths.map(l => `<option>${l}m</option>`).join('');
+            updatePowResult();
+          }
+          
+          function updatePowResult() {
+            const type = powTypeSelect.value;
+            const len = parseInt(powLengthSelect.value);
+            const cable = matchedPowers.find(c => c.type === type);
+            if(cable) {
+              const model = cable.baseModel + len.toString().padStart(3,'0') + (cable.suffix||'');
+              powResult.innerHTML = `<div class="cable-model">${model}</div><div class="cable-desc">${cable.type} · 动力电缆 · ${len}m</div>`;
+            }
+          }
+          
+          powTypeSelect.addEventListener('change', updatePowLengths);
+          powLengthSelect.addEventListener('change', updatePowResult);
+          updatePowLengths();
+        }
+      }, 50);
+    }
+
+    closeModalBtn.addEventListener('click', ()=> modalOverlay.classList.remove('show'));
+    modalOverlay.addEventListener('click', (e) => { if (e.target === modalOverlay) modalOverlay.classList.remove('show'); });
+
+    document.getElementById('resetFiltersBtn').addEventListener('click', resetFilters);
+
+        // 启动
+    renderFilterChips();
+    filteredMotors = [...motorData];
+    renderCardsAndPagination();
+    updateAvailableOptions(); // 初始化可选状态
+  })();
+</script>
+</body>
+</html>
